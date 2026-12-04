@@ -1,5 +1,7 @@
 # RL78/F24 CAN boot loader
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 CAN self-programming boot loader for Renesas RL78/F24 R7F124FPJ5xFB.
 
 Start with the [Boot/App porting guide (zh-TW)](https://released.github.io/slide_boot_loader_for_RL78/#boot-app-porting)
@@ -135,13 +137,11 @@ Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.
 Run from this Boot directory:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .uild.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-The helper prepares projects, invokes clean builds, checks the CS+ summary
-and packages outputs. CS+ pre/post-build hooks run `tools/prepare_projects.ps1`
-and `tools/package_images.ps1`. After SC regeneration, reconcile the selected
-project before building; normal App work uses `-Kind app` to preserve Boot.
+- The helper builds the selected project, checks the CS+ summary and packages outputs. CS+ pre/post-build hooks run `tools/prepare_projects.ps1` and `tools/package_images.ps1`.
+- After SC regeneration, reconcile the selected project before building. Normal App work uses **Rebuild** in the App project to preserve Boot.
 
 | File | Purpose |
 | --- | --- |
@@ -229,8 +229,6 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
