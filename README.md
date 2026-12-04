@@ -133,12 +133,18 @@ not rewrite Flash. See the [CAN update walkthrough](https://released.github.io/s
 
 ## Build and artifacts
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.
 Run from this Boot directory:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 - The helper builds the selected project, checks the CS+ summary and packages outputs. CS+ pre/post-build hooks run `tools/prepare_projects.ps1` and `tools/package_images.ps1`.
 - After SC regeneration, reconcile the selected project before building. Normal App work uses **Rebuild** in the App project to preserve Boot.
@@ -232,3 +238,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 - Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
 - Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
 - An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
+
+## Role and startup flow
+
+- Role: Boot.
+- [F24 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-can).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.

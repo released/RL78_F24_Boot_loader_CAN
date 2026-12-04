@@ -101,11 +101,17 @@ Board 初始化後，Boot 驗證 metadata、全部 64 個 branch entries，以�
 
 ## 建置與產物
 
+以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
+
+<details><summary>選用命令列建置</summary>
+
 可直接使用 CS+／CC-RL 建置，不需要 Python 或 SRecord。以下為使用 Windows PowerShell 5.1／.NET，在此 Boot 目錄執行的替代入口：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 - Helper 建置所選工程、檢查 CS+ summary 並封裝產物。CS+ pre／post-build hooks 執行 `tools/prepare_projects.ps1` 與 `tools/package_images.ps1`。
 - SC 重新產生後，在建置前調整所選工程的 projection。一般 App 工作在 App 工程使用 **Rebuild**，保留 Boot。
@@ -178,3 +184,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 - Boot 與 App 各自持有本地契約。安裝配對映像時，MCU、Flash layout、image format、IRQ ABI、handoff 與通訊設定須相容。
 - App release 在 App 專案的 `app_image_config.h` 與 `app_irq_handlers.h` 編輯。重建所選 App 後，重新產生 metadata、vectors、update BIN 與 timing BINs。
 - App-only 建置不需要 Boot sources，也不改寫 Boot。選用的合併映像封裝可在 validated Boot artifacts 存在時讀取它們。
+
+## 角色與啟動流程
+
+- 角色：Boot。
+- [F24／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-can)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。
