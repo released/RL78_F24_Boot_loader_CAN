@@ -135,17 +135,6 @@ not rewrite Flash. See the [CAN update walkthrough](https://released.github.io/s
 
 Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
 
-<details><summary>Optional command-line build</summary>
-
-Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.
-Run from this Boot directory:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
-
 - The helper builds the selected project, checks the CS+ summary and packages outputs. CS+ pre/post-build hooks run `tools/prepare_projects.ps1` and `tools/package_images.ps1`.
 - After SC regeneration, reconcile the selected project before building. Normal App work uses **Rebuild** in the App project to preserve Boot.
 
@@ -210,14 +199,10 @@ Code Generator or Smart Configurator, then rebuild to validate the image and vec
 
 ## Project layout and standalone build
 
-This project includes its own source files, configuration headers and build tools.
-A sibling Boot, App or Transfer checkout is not required to compile it.
-Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
-Build with CS+ Rebuild, or run the local PowerShell entry:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- This project includes its own source files, configuration headers and build tools.
+- A sibling Boot, App or Transfer checkout is not required to compile it.
+- Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
+- Open the project in CS+, select `DefaultBuild`, then **Build / Rebuild**. Existing project hooks run automatically.
 
 | Location | Responsibility |
 | --- | --- |

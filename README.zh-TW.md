@@ -103,16 +103,6 @@ Board 初始化後，Boot 驗證 metadata、全部 64 個 branch entries，以�
 
 以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
 
-<details><summary>選用命令列建置</summary>
-
-可直接使用 CS+／CC-RL 建置，不需要 Python 或 SRecord。以下為使用 Windows PowerShell 5.1／.NET，在此 Boot 目錄執行的替代入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
-
 - Helper 建置所選工程、檢查 CS+ summary 並封裝產物。CS+ pre／post-build hooks 執行 `tools/prepare_projects.ps1` 與 `tools/package_images.ps1`。
 - SC 重新產生後，在建置前調整所選工程的 projection。一般 App 工作在 App 工程使用 **Rebuild**，保留 Boot。
 
@@ -159,11 +149,10 @@ Git 發布時 DefaultBuild 只保留 Boot HEX，`tmp/` logs／tests 留在本地
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |
